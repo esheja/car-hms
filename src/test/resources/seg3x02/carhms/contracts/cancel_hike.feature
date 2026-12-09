@@ -27,7 +27,7 @@ Fonctionnalité: Annuler une randonnée
     Alors l'annulation est refusée
     Et "H1" garde son statut
 
-  Scénario Plan: Annulation d'une randonnée fermée ou complète
+  Plan du scénario: Annulation d'une randonnée fermée ou complète
     Soit "H1" avec le statut "<statut>"
     Quand "oli@cairn.ca" annule "H1" avec le motif "Imprévu"
     Alors "H1" a le statut "annulée"

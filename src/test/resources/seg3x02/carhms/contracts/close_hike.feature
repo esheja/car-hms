@@ -6,7 +6,7 @@ Fonctionnalité: Fermer une randonnée
   Contexte:
     Soit une randonnée "H1" avec une date limite d'inscription arrivée
 
-  Scénario Plan: Fermeture à la date limite
+  Plan du scénario: Fermeture à la date limite
     Soit "H1" avec le statut "<statut>"
     Quand le planificateur ferme "H1"
     Alors "H1" a le statut "fermée"

@@ -49,7 +49,7 @@ Fonctionnalité: S'inscrire à une randonnée
     Quand "eli@example.com" s'inscrit à "H5"
     Alors son inscription a le statut "confirmée"
 
-  Scénario Plan: Adhésion non active
+  Plan du scénario: Adhésion non active
     Soit "ana@example.com" avec une adhésion "<statut>"
     Quand "ana@example.com" s'inscrit à "H1"
     Alors l'inscription est refusée

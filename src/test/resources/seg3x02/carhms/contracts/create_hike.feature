@@ -57,7 +57,7 @@ Fonctionnalité: Créer une randonnée
     Quand "oli@cairn.ca" crée une randonnée sur un sentier qui n'existe pas
     Alors la randonnée n'est pas créée
 
-  Scénario Plan: Date hors de la saison d'ouverture (H19)
+  Plan du scénario: Date hors de la saison d'ouverture (H19)
     Soit un sentier "Ski Gatineau" de saison "hiver" ouvert du "2026-12-01" au "2027-03-31"
     Quand "oli@cairn.ca" crée une randonnée sur "Ski Gatineau" le "<date>"
     Alors la randonnée est "<résultat>"

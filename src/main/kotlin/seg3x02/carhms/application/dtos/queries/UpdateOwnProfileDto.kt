@@ -10,5 +10,7 @@ data class UpdateOwnProfileDto(
     val newPassword: String? = null,
     val phone: String? = null,
     val address: String? = null,
-    val emergencyContact: EmergencyContactDto? = null
+    val emergencyContact: EmergencyContactDto? = null,
+    /** Randonneur connecté qui fait la demande. Par défaut, c'est le même randonneur (livrable 2). */
+    val requesterEmail: String = hikerEmail
 )

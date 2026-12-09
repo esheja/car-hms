@@ -11,7 +11,7 @@ Fonctionnalité: Mettre à jour un randonneur (administrateur)
     Quand l'administrateur fixe le niveau d'"ana@example.com" à "avancé"
     Alors son niveau d'habileté est "avancé"
 
-  Scénario Plan: Changement du statut d'adhésion
+  Plan du scénario: Changement du statut d'adhésion
     Quand l'administrateur fixe l'adhésion d'"ana@example.com" à "<statut>"
     Alors son adhésion est "<statut>"
     Et ses inscriptions existantes ne sont pas annulées automatiquement (H15)

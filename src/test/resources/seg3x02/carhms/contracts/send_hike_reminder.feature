@@ -16,7 +16,7 @@ Fonctionnalité: Envoyer un rappel de randonnée
     Et le courriel ne contient aucun avertissement météo
     Et le rappel de "H1" est noté comme envoyé
 
-  Scénario Plan: Rappel avec avertissement météo
+  Plan du scénario: Rappel avec avertissement météo
     Soit le service météo prévoit "<prévision>" au point de départ
     Quand le planificateur envoie le rappel de "H1"
     Alors le courriel contient un avertissement météo
