@@ -50,7 +50,7 @@ class RandonneeFacadeImpl(
         return randonnee.id
     }
 
-    override fun trouverRandonnee(id: String): Randonnee? = randonneeRepository.trouver(id)
+    override fun trouverRandonnee(id: String): Randonnee = obtenir(id)
 
     override fun randonneesVisibles(): List<Randonnee> =
         randonneeRepository.trouverToutes()
