@@ -1,6 +1,55 @@
-# CAR-HMS — Livrable 2 : Domaine
+<div align="center">
 
-> Sections 1 à 3 et 7 : à compléter à la dernière étape.
+## 1. Page couverture
+
+# [Groupe 7]
+
+## Système de gestion des événements de randonnée du Cairn
+## CAR-HMS
+
+### Livrable 2 : Domaine
+
+**Cours :** SEG3502
+**Professeur :** Kalonji Kalala
+**Date :** 9 décembre 2026
+
+| Membre de l'équipe | Numéro d'étudiant | Utilisateur GitHub |
+|---|---|---|
+| Marieva Ingabire | 300376249 | linga54 |
+| Elssy Sheja | 300364336 | esheja |
+
+Dépôt : https://github.com/esheja/car-hms
+
+</div>
+
+---
+
+## 2. Sommaire exécutif
+
+Ce document est notre deuxième livrable pour le projet CAR-HMS. Dans le livrable 1, nous avions analysé
+le domaine. Ici, nous faisons la conception tactique du domaine et nous la codons en Kotlin. Le document
+s'adresse au professeur et aux assistants du cours, et il sert aussi de référence à notre équipe pour le
+livrable 3.
+
+En résumé, nous présentons d'abord les décisions de conception que nous avons prises, puis un diagramme
+de classes pour chaque sous-domaine. Ensuite, nous montrons avec des diagrammes de séquence comment
+chaque cas d'utilisation est réalisé avec les façades, les fabriques, les dépôts et les événements de
+domaine. Les 109 scénarios de nos contrats Cucumber s'exécutent tous avec succès (`./gradlew test`).
+
+## 3. Description de l'équipe et des rôles
+
+Le travail a été réparti également entre les deux membres. Chaque partie a été relue par l'autre membre
+avant d'être poussée sur GitHub.
+
+| Membre | Tâches réalisées | % du travail |
+|---|---|---|
+| Marieva | Domaine : randonnées, inscriptions, rapport et types communs | 50 % |
+| Marieva | Services externes, cas d'utilisation vides, stubs et définitions d'étapes (créer, parcourir, s'inscrire, annuler une inscription, fermer) | 50 % |
+| Marieva | Réalisations et diagrammes de séquence 6.0 à 6.5, code des cas d'utilisation correspondants | 50 % |
+| Elssy | Domaine : membres, sentiers, notifications, identité et météo, diagrammes de classes | 50 % |
+| Elssy | Définitions d'étapes (s'enregistrer, profil, administration, annuler une randonnée, rappel), workflow GitHub Actions | 50 % |
+| Elssy | Réalisations et diagrammes de séquence 6.6 à 6.9, code des cas d'utilisation correspondants | 50 % |
+| Marieva & Elssy | Hypothèses et décisions, relecture du document, tests dans IntelliJ | 50 % / 50 % |
 
 ## 4. Hypothèses et décisions de conception
 
@@ -950,3 +999,29 @@ sequenceDiagram
     RF->>DR: sauvegarder(randonnee)
     RF->>E: emettre(RappelEnvoye)
 ```
+
+## 7. Références
+
+- K. Kalala, *Système de gestion des événements de randonnée du Cairn (CAR-HMS) – Document des exigences
+  initiales*, CAR-Req-01, Université d'Ottawa, 2026.
+- K. Kalala, *SEG 3502 – Projet de l'automne 2026, Livrable 2 : Domaine*, Université d'Ottawa, 2026.
+- Groupe 7, *CAR-HMS – Livrable 1*, Université d'Ottawa, 2026.
+- Notes de cours de SEG 3502 : *Conception pilotée par le domaine* et *Architecture logicielle*,
+  Université d'Ottawa, 2026.
+- Documentation Mermaid (diagrammes de classes et de séquence) : https://mermaid.js.org
+- Documentation Cucumber JVM : https://cucumber.io/docs/cucumber/
+
+## Annexe A – Bonus : développement piloté par les tests et intégration continue
+
+Nous avons ajouté le workflow `.github/workflows/contrats.yml`. Il se lance seulement à la main
+(onglet Actions, `workflow_dispatch`), compile le projet et exécute les contrats avec `./gradlew test`.
+Il a une limite de temps de 15 minutes pour le travail et de 10 minutes pour l'étape des tests.
+
+Le workflow a été ajouté avant l'implémentation des cas d'utilisation. À ce moment, les définitions
+d'étapes et les stubs compilaient, mais les cas d'utilisation étaient vides (`TODO`).
+
+- Première exécution, les contrats échouent (108 échecs sur 109 ; le seul qui passe appelle directement
+  le domaine pour le rapport, qui n'a pas de cas d'utilisation) :
+  https://github.com/esheja/car-hms/actions/runs/48425011626
+- Exécution où tous les tests réussissent (109 sur 109) :
+  https://github.com/esheja/car-hms/actions/runs/48468681995/job/148887119384
