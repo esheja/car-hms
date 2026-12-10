@@ -91,6 +91,12 @@ class Randonnee(
         changerStatut(StatutRandonnee.ANNULEE, auteur, maintenant, motif)
     }
 
+    // Le rappel part pour une randonnée fermée, non annulée, qui commence dans 24 heures ou moins,
+    // et une seule fois (H21, H31).
+    fun doitRecevoirRappel(maintenant: LocalDateTime): Boolean =
+        statut == StatutRandonnee.FERMEE && !rappelEnvoye &&
+            debut.isAfter(maintenant) && !debut.isAfter(maintenant.plusHours(24))
+
     // Le rappel n'est envoyé qu'une seule fois (H21).
     fun marquerRappelEnvoye() {
         rappelEnvoye = true

@@ -1,6 +1,6 @@
 # CAR-HMS — Livrable 2 : Domaine
 
-
+> Sections 1 à 3 et 7 : à compléter à la dernière étape.
 
 ## 4. Hypothèses et décisions de conception
 
@@ -69,6 +69,10 @@ la notification, appelle le service de courriel et marque la notification « à 
 **D17. La façade des membres vérifie les droits.** Les règles « peut s'inscrire » et « peut diriger » sont
 dans l'entité `Randonneur`. Les cas d'utilisation n'appellent pas l'entité directement : ils passent par la
 façade (`verifierPeutSInscrire`, `peutSInscrire`, `verifierPeutDiriger`).
+
+**D18. Le rappel est ignoré s'il n'est pas dû.** La méthode `Randonnee.doitRecevoirRappel` vérifie que la
+randonnée est fermée, pas encore rappelée, et commence dans 24 heures ou moins (H21, H31). Sinon, le
+planificateur ne fait rien : ce n'est pas une erreur, donc aucune exception n'est lancée.
 
 ## 5. Modèle du domaine
 
@@ -707,4 +711,242 @@ sequenceDiagram
     RF->>R: terminer(maintenant)
     RF->>DR: sauvegarder(randonnee)
     RF->>E: emettre(StatutRandonneeChange)
+```
+
+### 6.6 S'enregistrer (`RegisterHikerImpl`)
+
+**Niveau 1**
+
+```mermaid
+sequenceDiagram
+    actor V as Visiteur
+    participant UC as RegisterHikerImpl
+    participant H as Horloge
+    participant MF as MembreFacade
+    participant IdF as IdentiteFacade
+    V->>UC: registerHiker(RegisterHikerDto)
+    UC->>H: maintenant()
+    UC->>MF: verifierEnregistrement(infos, maintenant)
+    UC->>IdF: creerCompte(courriel, motDePasse, RANDONNEUR)
+    IdF-->>UC: compteId
+    UC->>MF: enregistrerRandonneur(infos, compteId, maintenant)
+    MF-->>UC: id du randonneur
+```
+
+**Niveau 2** : `MembreFacadeImpl.enregistrerRandonneur` et `IdentiteFacadeImpl.creerCompte`
+
+```mermaid
+sequenceDiagram
+    participant IdF as IdentiteFacadeImpl
+    participant DC as CompteRepository
+    participant FC as CompteFactory
+    participant MF as MembreFacadeImpl
+    participant DCode as CodeInvitationRepository
+    participant DR as RandonneurRepository
+    participant FR as RandonneurFactory
+    participant C as CodeInvitation
+    participant E as EmetteurEvenements
+    IdF->>DC: trouverParCourriel(courriel)
+    IdF->>FC: creerCompte(courriel, motDePasse, role)
+    FC-->>IdF: compte (mot de passe haché)
+    IdF->>DC: sauvegarder(compte)
+    MF->>DCode: trouver(code)
+    MF->>DR: trouverParCourriel(courriel)
+    MF->>MF: verifierEnregistrement(infos)
+    MF->>FR: creerRandonneur(infos, compteId, aujourdHui)
+    FR-->>MF: randonneur (adhésion ACTIVE)
+    MF->>DR: sauvegarder(randonneur)
+    MF->>C: utiliser(randonneurId)
+    MF->>DCode: sauvegarder(code)
+    MF->>E: emettre(RandonneurEnregistre)
+    MF->>E: emettre(CodeInvitationUtilise)
+```
+
+### 6.7 Mettre à jour un randonneur (`UpdateHikerImpl`)
+
+**Niveau 1** : par le randonneur lui-même (`updateOwnProfile`)
+
+```mermaid
+sequenceDiagram
+    actor Ra as Randonneur
+    participant UC as UpdateHikerImpl
+    participant H as Horloge
+    participant MF as MembreFacade
+    participant IdF as IdentiteFacade
+    Ra->>UC: updateOwnProfile(UpdateOwnProfileDto)
+    UC->>H: maintenant()
+    UC->>UC: verifier que c'est son propre profil
+    UC->>MF: trouverParCourriel(hikerEmail)
+    UC->>MF: modifierProfil(randonneurId, modif, maintenant)
+    opt nouveau courriel
+        UC->>IdF: changerCourriel(compteId, nouveau)
+    end
+    opt nouveau mot de passe
+        UC->>IdF: changerMotDePasse(compteId, nouveau)
+    end
+```
+
+**Niveau 2** : `MembreFacadeImpl.modifierProfil`
+
+```mermaid
+sequenceDiagram
+    participant MF as MembreFacadeImpl
+    participant DR as RandonneurRepository
+    participant R as Randonneur
+    participant E as EmetteurEvenements
+    MF->>DR: trouver(randonneurId)
+    MF->>MF: verifierTelephone(telephone)
+    opt nouveau courriel
+        MF->>DR: trouverParCourriel(nouveau)
+    end
+    MF->>R: modifierProfil(modif)
+    MF->>DR: sauvegarder(randonneur)
+    MF->>E: emettre(RandonneurModifie)
+```
+
+**Niveau 1** : par un administrateur (`updateHikerAsAdmin`)
+
+```mermaid
+sequenceDiagram
+    actor A as Administrateur
+    participant UC as UpdateHikerImpl
+    participant H as Horloge
+    participant IdF as IdentiteFacade
+    participant MF as MembreFacade
+    participant C as Certification
+    A->>UC: updateHikerAsAdmin(UpdateHikerAsAdminDto)
+    UC->>H: maintenant()
+    UC->>IdF: estAdministrateur(adminEmail)
+    UC->>MF: trouverParCourriel(hikerEmail)
+    opt certification donnée
+        UC->>C: Certification(numero, delivrance, expiration)
+    end
+    UC->>MF: modifierParAdministrateur(id, adhesion, niveau, certification, niveauOrganisateur, maintenant)
+```
+
+**Niveau 2** : `MembreFacadeImpl.modifierParAdministrateur`
+
+```mermaid
+sequenceDiagram
+    participant MF as MembreFacadeImpl
+    participant DR as RandonneurRepository
+    participant R as Randonneur
+    participant E as EmetteurEvenements
+    MF->>DR: trouver(randonneurId)
+    opt adhésion donnée
+        MF->>R: changerAdhesion(statut)
+    end
+    opt niveau donné
+        MF->>R: changerNiveau(niveau)
+    end
+    opt certification donnée
+        MF->>R: certifier(certification, niveauOrganisateur)
+    end
+    MF->>DR: sauvegarder(randonneur)
+    MF->>E: emettre(RandonneurModifie)
+```
+
+### 6.8 Annuler une randonnée (`CancelHikeImpl`)
+
+**Niveau 1**
+
+```mermaid
+sequenceDiagram
+    actor O as Organisateur ou administrateur
+    participant UC as CancelHikeImpl
+    participant H as Horloge
+    participant IdF as IdentiteFacade
+    participant MF as MembreFacade
+    participant RF as RandonneeFacade
+    participant IF as InscriptionFacade
+    participant EC as EnvoiCourriel
+    O->>UC: cancelHike(CancelHikeDto)
+    UC->>H: maintenant()
+    UC->>IdF: estAdministrateur(actorEmail)
+    opt pas administrateur
+        UC->>MF: trouverParCourriel(actorEmail)
+    end
+    UC->>RF: annulerRandonnee(hikeId, acteurId, estAdmin, auteur, motif, maintenant)
+    UC->>RF: trouverRandonnee(hikeId)
+    UC->>IF: annulerToutes(hikeId, maintenant)
+    IF-->>UC: inscriptions annulées
+    loop chaque inscription annulée
+        UC->>MF: trouverRandonneur(randonneurId)
+        UC->>EC: envoyer(courriel, "Randonnée annulée", ... motif ...)
+    end
+```
+
+**Niveau 2** : `RandonneeFacadeImpl.annulerRandonnee` et `InscriptionFacadeImpl.annulerToutes`
+
+```mermaid
+sequenceDiagram
+    participant RF as RandonneeFacadeImpl
+    participant DR as RandonneeRepository
+    participant R as Randonnee
+    participant IF as InscriptionFacadeImpl
+    participant DI as InscriptionRepository
+    participant I as Inscription
+    participant E as EmetteurEvenements
+    RF->>DR: trouver(hikeId)
+    RF->>RF: verifier organisateur ou administrateur
+    RF->>R: annuler(auteur, motif, maintenant)
+    RF->>DR: sauvegarder(randonnee)
+    RF->>E: emettre(RandonneeAnnulee)
+    IF->>DI: trouverParRandonnee(hikeId)
+    loop chaque inscription active
+        IF->>I: annuler(maintenant)
+        IF->>DI: sauvegarder(inscription)
+        IF->>E: emettre(InscriptionAnnulee)
+    end
+```
+
+### 6.9 Envoyer le rappel (`SendHikeReminderImpl`)
+
+**Niveau 1**
+
+```mermaid
+sequenceDiagram
+    actor P as Planificateur
+    participant UC as SendHikeReminderImpl
+    participant H as Horloge
+    participant RF as RandonneeFacade
+    participant R as Randonnee
+    participant SF as SentierFacade
+    participant SM as ServiceMeteo
+    participant MeF as MeteoFacade
+    participant IF as InscriptionFacade
+    participant MF as MembreFacade
+    participant EC as EnvoiCourriel
+    P->>UC: sendHikeReminder(SendHikeReminderDto)
+    UC->>H: maintenant()
+    UC->>RF: trouverRandonnee(hikeId)
+    UC->>R: doitRecevoirRappel(maintenant)
+    UC->>SF: trouverSentier(sentierId)
+    UC->>SM: prevision(pointDepart, date)
+    alt le service météo répond
+        SM-->>UC: prévision
+    else indisponible
+        UC->>UC: continuer sans prevision
+    end
+    UC->>MeF: avertissement(prevision)
+    UC->>IF: inscriptionsConfirmees(randonneeId)
+    loop chaque participant confirmé
+        UC->>MF: trouverRandonneur(randonneurId)
+        UC->>EC: envoyer(courriel, "Rappel de randonnée", date, heure, sentier, point de départ, avertissement)
+    end
+    UC->>RF: marquerRappelEnvoye(randonneeId, avecAvertissement, maintenant)
+```
+
+**Niveau 2** : `RandonneeFacadeImpl.marquerRappelEnvoye`
+
+```mermaid
+sequenceDiagram
+    participant RF as RandonneeFacadeImpl
+    participant DR as RandonneeRepository
+    participant R as Randonnee
+    participant E as EmetteurEvenements
+    RF->>DR: trouver(randonneeId)
+    RF->>R: marquerRappelEnvoye()
+    RF->>DR: sauvegarder(randonnee)
+    RF->>E: emettre(RappelEnvoye)
 ```
