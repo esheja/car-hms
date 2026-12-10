@@ -15,6 +15,7 @@ import seg3x02.carhms.domain.membre.facade.MembreFacade
 import seg3x02.carhms.domain.membre.factories.RandonneurFactory
 import seg3x02.carhms.domain.membre.repositories.CodeInvitationRepository
 import seg3x02.carhms.domain.membre.repositories.RandonneurRepository
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.Period
 
@@ -68,6 +69,18 @@ class MembreFacadeImpl(
     override fun trouverRandonneur(id: String): Randonneur? = randonneurRepository.trouver(id)
 
     override fun trouverParCourriel(courriel: String): Randonneur? = randonneurRepository.trouverParCourriel(courriel)
+
+    // Les règles sont dans l'entité Randonneur : la façade la retrouve et lui délègue.
+    override fun verifierPeutSInscrire(randonneurId: String, difficulte: Niveau) =
+        obtenir(randonneurId).verifierPeutSInscrire(difficulte)
+
+    override fun peutSInscrire(randonneurId: String, difficulte: Niveau): Boolean {
+        val randonneur = obtenir(randonneurId)
+        return randonneur.adhesionActive() && randonneur.niveau.peutFaire(difficulte)
+    }
+
+    override fun verifierPeutDiriger(randonneurId: String, difficulte: Niveau, date: LocalDate) =
+        obtenir(randonneurId).verifierPeutDiriger(difficulte, date)
 
     override fun modifierProfil(randonneurId: String, modif: ModificationProfil, maintenant: LocalDateTime) {
         val randonneur = obtenir(randonneurId)
