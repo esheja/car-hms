@@ -98,6 +98,8 @@ class InscriptionFacadeImpl(
 
     override fun randonneesActives(randonneurId: String): List<String> =
         inscriptionRepository.trouverParRandonneur(randonneurId).filter { it.estActive() }.map { it.randonneeId }
+    override fun inscriptionsActives(randonneurId: String): List<Inscription> =
+        inscriptionRepository.trouverParRandonneur(randonneurId).filter { it.estActive() }
 
     // Annule toutes les inscriptions de la randonnée qui respectent la condition.
     private fun annulerSi(randonneeId: String, maintenant: LocalDateTime, condition: (Inscription) -> Boolean): List<Inscription> {

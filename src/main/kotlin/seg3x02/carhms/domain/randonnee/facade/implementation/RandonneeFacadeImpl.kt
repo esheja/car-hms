@@ -56,6 +56,8 @@ class RandonneeFacadeImpl(
         randonneeRepository.trouverToutes()
             .filter { it.statut == StatutRandonnee.OUVERTE || it.statut == StatutRandonnee.COMPLETE }
             .sortedBy { it.debut }
+    override fun randonneesDeLOrganisateur(organisateurId: String): List<Randonnee> =
+        randonneeRepository.trouverParOrganisateur(organisateurId).sortedBy { it.debut }
 
     override fun marquerComplete(id: String, auteur: String, maintenant: LocalDateTime) {
         val randonnee = obtenir(id)

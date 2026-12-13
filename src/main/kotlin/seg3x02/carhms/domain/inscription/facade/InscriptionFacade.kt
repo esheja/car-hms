@@ -20,4 +20,6 @@ interface InscriptionFacade {
     fun placesRestantes(randonnee: Randonnee): Int
     // Ids des randonnées où le randonneur a une inscription active.
     fun randonneesActives(randonneurId: String): List<String>
+    // Toutes les inscriptions actives d'un randonneur (pour « Mes inscriptions »).
+    fun inscriptionsActives(randonneurId: String): List<Inscription>
 }

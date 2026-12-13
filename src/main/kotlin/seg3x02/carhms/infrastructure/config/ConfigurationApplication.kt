@@ -146,4 +146,9 @@ class ConfigurationApplication {
     fun generateTrailUsageReport(
         rapportFacade: RapportFacade, sentierFacade: SentierFacade, identiteFacade: IdentiteFacade
     ): GenerateTrailUsageReport = GenerateTrailUsageReportImpl(rapportFacade, sentierFacade, identiteFacade)
+    @Bean
+    fun viewInformation(
+        randonneeFacade: RandonneeFacade, inscriptionFacade: InscriptionFacade,
+        membreFacade: MembreFacade, sentierFacade: SentierFacade
+    ): ViewInformation = ViewInformationImpl(randonneeFacade, inscriptionFacade, membreFacade, sentierFacade)
 }

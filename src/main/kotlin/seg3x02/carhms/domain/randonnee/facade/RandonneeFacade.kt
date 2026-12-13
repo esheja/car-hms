@@ -12,6 +12,8 @@ interface RandonneeFacade {
     fun trouverRandonnee(id: String): Randonnee
     // Randonnées ouvertes et complètes, triées par date (H32).
     fun randonneesVisibles(): List<Randonnee>
+    // Les randonnées dirigées par cet organisateur, triées par date (pour « Mes randonnées »).
+    fun randonneesDeLOrganisateur(organisateurId: String): List<Randonnee>
     fun marquerComplete(id: String, auteur: String, maintenant: LocalDateTime)
     fun rouvrir(id: String, auteur: String, maintenant: LocalDateTime)
     fun fermerRandonnee(id: String, maintenant: LocalDateTime)
