@@ -40,6 +40,7 @@ import seg3x02.carhms.domain.sentier.facade.implementation.SentierFacadeImpl
 import seg3x02.carhms.domain.sentier.factories.SentierFactory
 import seg3x02.carhms.domain.sentier.repositories.ConfigurationSaisonsRepository
 import seg3x02.carhms.domain.sentier.repositories.SentierRepository
+import seg3x02.carhms.domain.identite.services.HacheurMotDePasse
 
 /**
  * Assemble les couches : Spring crée les façades et les cas d'utilisation
@@ -74,8 +75,8 @@ class ConfigurationApplication {
         NotificationFacadeImpl(depot, fabrique)
 
     @Bean
-    fun identiteFacade(depot: CompteRepository, fabrique: CompteFactory): IdentiteFacade =
-        IdentiteFacadeImpl(depot, fabrique)
+    fun identiteFacade(depot: CompteRepository, fabrique: CompteFactory, hacheur: HacheurMotDePasse): IdentiteFacade =
+        IdentiteFacadeImpl(depot, fabrique, hacheur)
 
     @Bean
     fun meteoFacade(): MeteoFacade = MeteoFacadeImpl()

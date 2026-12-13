@@ -113,7 +113,7 @@ object Monde {
         membreFacade = MembreFacadeImpl(randonneurs, codes, RandonneurFactoryStub(), emetteur)
         sentierFacade = SentierFacadeImpl(sentiers, saisons, SentierFactoryStub())
         notificationFacade = NotificationFacadeImpl(notifications, NotificationFactoryStub())
-        identiteFacade = IdentiteFacadeImpl(comptes, CompteFactoryStub())
+        identiteFacade = IdentiteFacadeImpl(comptes, CompteFactoryStub(), HacheurStub())
         meteoFacade = MeteoFacadeImpl()
         rapportFacade = RapportFacadeImpl(randonnees, inscriptions)
 
@@ -177,7 +177,7 @@ object Monde {
     // ---------- Comptes et randonneurs ----------
     fun compte(courriel: String, role: Role = Role.RANDONNEUR): Compte =
         comptes.trouverParCourriel(courriel)
-            ?: comptes.sauvegarder(Compte("compte-$courriel", courriel, Compte.hacher(MOT_DE_PASSE), role))
+            ?: comptes.sauvegarder(Compte("compte-$courriel", courriel, HacheurStub().hacher(MOT_DE_PASSE), role))
 
     // Retourne le randonneur s'il existe, sinon le crée (niveau intermédiaire, adhésion active par défaut).
     fun randonneur(courriel: String, niveau: Niveau = Niveau.MODERE, adhesion: StatutAdhesion = StatutAdhesion.ACTIVE): Randonneur {

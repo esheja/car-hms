@@ -1,8 +1,7 @@
 package seg3x02.carhms.domain.identite.entities
 
-import java.security.MessageDigest
-
 // Compte de connexion (D6). Le mot de passe est gardé haché, jamais en clair.
+// Le hachage est fait par un HacheurMotDePasse (BCrypt dans l'infrastructure), pas par le compte.
 class Compte(
     val id: String,
     courriel: String,
@@ -14,14 +13,6 @@ class Compte(
 
     fun changerCourriel(nouveau: String) { courriel = nouveau }
 
-    fun changerMotDePasse(nouveau: String) { motDePasseHache = hacher(nouveau) }
-
-    fun verifierMotDePasse(motDePasse: String): Boolean = hacher(motDePasse) == motDePasseHache
-
-    companion object {
-        // Hachage simple (SHA-256). Spring Security le remplacera au livrable 3.
-        fun hacher(motDePasse: String): String =
-            MessageDigest.getInstance("SHA-256").digest(motDePasse.toByteArray())
-                .joinToString("") { "%02x".format(it) }
-    }
+    // Reçoit un mot de passe déjà haché.
+    fun changerMotDePasse(nouveauHache: String) { motDePasseHache = nouveauHache }
 }

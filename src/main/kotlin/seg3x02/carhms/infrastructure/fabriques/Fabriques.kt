@@ -50,10 +50,10 @@ class RandonneurFactoryImpl : RandonneurFactory {
 
 @Component
 class CompteFactoryImpl : CompteFactory {
-    override fun creerCompte(courriel: String, motDePasse: String, role: Role) =
-        Compte(UUID.randomUUID().toString(), courriel, Compte.hacher(motDePasse), role)
+    // Le mot de passe arrive déjà haché par HacheurMotDePasse.
+    override fun creerCompte(courriel: String, motDePasseHache: String, role: Role) =
+        Compte(UUID.randomUUID().toString(), courriel, motDePasseHache, role)
 }
-
 @Component
 class SentierFactoryImpl : SentierFactory {
     // L'id vient de la CCN, on le garde tel quel.

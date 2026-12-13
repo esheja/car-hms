@@ -23,6 +23,7 @@ dependencies {
     testImplementation("io.cucumber:cucumber-junit-platform-engine:7.20.1")
     testImplementation("org.junit.platform:junit-platform-suite")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    implementation("org.springframework.boot:spring-boot-starter-security")
 }
 
 kotlin { compilerOptions { freeCompilerArgs.add("-Xjsr305=strict") } }

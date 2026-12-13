@@ -45,10 +45,9 @@ class RandonneurFactoryStub : RandonneurFactory {
             infos.dateNaissance, infos.contactUrgence, Decharge(aujourdHui, infos.nomTuteur), infos.niveau, infos.codeInvitation
         )
 }
-
 class CompteFactoryStub : CompteFactory {
-    override fun creerCompte(courriel: String, motDePasse: String, role: Role) =
-        Compte(UUID.randomUUID().toString(), courriel, Compte.hacher(motDePasse), role)
+    override fun creerCompte(courriel: String, motDePasseHache: String, role: Role) =
+        Compte(UUID.randomUUID().toString(), courriel, motDePasseHache, role)
 }
 
 class SentierFactoryStub : SentierFactory {

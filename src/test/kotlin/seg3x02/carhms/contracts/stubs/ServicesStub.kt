@@ -11,6 +11,7 @@ import seg3x02.carhms.domain.sentier.entities.Coordonnee
 import seg3x02.carhms.domain.sentier.entities.DonneesSentier
 import java.time.LocalDate
 import java.time.LocalDateTime
+import seg3x02.carhms.domain.identite.services.HacheurMotDePasse
 
 // Horloge contrôlée par les tests. Chaque appel avance d'une seconde,
 // pour que deux inscriptions n'aient jamais exactement la même heure (ordre de la liste d'attente).
@@ -61,4 +62,10 @@ class CcnStub : ServiceCcn {
 class EmetteurStub : EmetteurEvenements {
     val evenements = mutableListOf<EvenementDomaine>()
     override fun emettre(evenement: EvenementDomaine) { evenements.add(evenement) }
+}
+
+// Faux hacheur : simple et prévisible pour les tests (le vrai est BCrypt).
+class HacheurStub : HacheurMotDePasse {
+    override fun hacher(motDePasse: String) = "hache:$motDePasse"
+    override fun verifier(motDePasse: String, motDePasseHache: String) = hacher(motDePasse) == motDePasseHache
 }

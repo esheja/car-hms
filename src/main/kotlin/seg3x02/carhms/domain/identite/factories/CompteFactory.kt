@@ -4,5 +4,6 @@ import seg3x02.carhms.domain.identite.entities.Compte
 import seg3x02.carhms.domain.identite.entities.Role
 
 interface CompteFactory {
-    fun creerCompte(courriel: String, motDePasse: String, role: Role): Compte
+    // Le mot de passe arrive déjà haché (par HacheurMotDePasse).
+    fun creerCompte(courriel: String, motDePasseHache: String, role: Role): Compte
 }
