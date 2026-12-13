@@ -3,17 +3,17 @@ package seg3x02.carhms.infrastructure.config
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import seg3x02.carhms.application.services.Horloge
-import seg3x02.carhms.application.usecases.BrowseHikes
-import seg3x02.carhms.application.usecases.RegisterHiker
-import seg3x02.carhms.application.usecases.UpdateHiker
-import seg3x02.carhms.application.usecases.implementation.BrowseHikesImpl
-import seg3x02.carhms.application.usecases.implementation.RegisterHikerImpl
-import seg3x02.carhms.application.usecases.implementation.UpdateHikerImpl
+import seg3x02.carhms.application.services.ServiceCcn
+import seg3x02.carhms.application.services.ServiceCourriel
+import seg3x02.carhms.application.services.ServiceMeteo
+import seg3x02.carhms.application.usecases.*
+import seg3x02.carhms.application.usecases.implementation.*
 import seg3x02.carhms.domain.commun.EmetteurEvenements
 import seg3x02.carhms.domain.identite.facade.IdentiteFacade
 import seg3x02.carhms.domain.identite.facade.implementation.IdentiteFacadeImpl
 import seg3x02.carhms.domain.identite.factories.CompteFactory
 import seg3x02.carhms.domain.identite.repositories.CompteRepository
+import seg3x02.carhms.domain.identite.services.HacheurMotDePasse
 import seg3x02.carhms.domain.inscription.facade.InscriptionFacade
 import seg3x02.carhms.domain.inscription.facade.implementation.InscriptionFacadeImpl
 import seg3x02.carhms.domain.inscription.factories.InscriptionFactory
@@ -40,7 +40,6 @@ import seg3x02.carhms.domain.sentier.facade.implementation.SentierFacadeImpl
 import seg3x02.carhms.domain.sentier.factories.SentierFactory
 import seg3x02.carhms.domain.sentier.repositories.ConfigurationSaisonsRepository
 import seg3x02.carhms.domain.sentier.repositories.SentierRepository
-import seg3x02.carhms.domain.identite.services.HacheurMotDePasse
 
 /**
  * Assemble les couches : Spring crée les façades et les cas d'utilisation
@@ -86,7 +85,6 @@ class ConfigurationApplication {
         RapportFacadeImpl(randonnees, inscriptions)
 
     // ---------- Cas d'utilisation ----------
-    // Les autres cas d'utilisation seront ajoutés avec les services externes (courriel, météo, CCN).
 
     @Bean
     fun browseHikes(
@@ -101,4 +99,44 @@ class ConfigurationApplication {
     @Bean
     fun updateHiker(membreFacade: MembreFacade, identiteFacade: IdentiteFacade, horloge: Horloge): UpdateHiker =
         UpdateHikerImpl(membreFacade, identiteFacade, horloge)
+
+    @Bean
+    fun createHike(
+        randonneeFacade: RandonneeFacade, membreFacade: MembreFacade, sentierFacade: SentierFacade,
+        serviceCcn: ServiceCcn, horloge: Horloge
+    ): CreateHike = CreateHikeImpl(randonneeFacade, membreFacade, sentierFacade, serviceCcn, horloge)
+
+    @Bean
+    fun signUpForHike(
+        randonneeFacade: RandonneeFacade, inscriptionFacade: InscriptionFacade, membreFacade: MembreFacade,
+        notificationFacade: NotificationFacade, serviceCourriel: ServiceCourriel, horloge: Horloge
+    ): SignUpForHike = SignUpForHikeImpl(randonneeFacade, inscriptionFacade, membreFacade, notificationFacade, serviceCourriel, horloge)
+
+    @Bean
+    fun cancelSignUp(
+        randonneeFacade: RandonneeFacade, inscriptionFacade: InscriptionFacade, membreFacade: MembreFacade,
+        notificationFacade: NotificationFacade, serviceCourriel: ServiceCourriel, horloge: Horloge
+    ): CancelSignUp = CancelSignUpImpl(randonneeFacade, inscriptionFacade, membreFacade, notificationFacade, serviceCourriel, horloge)
+
+    @Bean
+    fun closeHike(
+        randonneeFacade: RandonneeFacade, inscriptionFacade: InscriptionFacade, membreFacade: MembreFacade,
+        notificationFacade: NotificationFacade, serviceCourriel: ServiceCourriel, horloge: Horloge
+    ): CloseHike = CloseHikeImpl(randonneeFacade, inscriptionFacade, membreFacade, notificationFacade, serviceCourriel, horloge)
+
+    @Bean
+    fun cancelHike(
+        randonneeFacade: RandonneeFacade, inscriptionFacade: InscriptionFacade, membreFacade: MembreFacade,
+        identiteFacade: IdentiteFacade, notificationFacade: NotificationFacade,
+        serviceCourriel: ServiceCourriel, horloge: Horloge
+    ): CancelHike = CancelHikeImpl(randonneeFacade, inscriptionFacade, membreFacade, identiteFacade,
+        notificationFacade, serviceCourriel, horloge)
+
+    @Bean
+    fun sendHikeReminder(
+        randonneeFacade: RandonneeFacade, inscriptionFacade: InscriptionFacade, membreFacade: MembreFacade,
+        sentierFacade: SentierFacade, meteoFacade: MeteoFacade, serviceMeteo: ServiceMeteo,
+        notificationFacade: NotificationFacade, serviceCourriel: ServiceCourriel, horloge: Horloge
+    ): SendHikeReminder = SendHikeReminderImpl(randonneeFacade, inscriptionFacade, membreFacade, sentierFacade,
+        meteoFacade, serviceMeteo, notificationFacade, serviceCourriel, horloge)
 }
