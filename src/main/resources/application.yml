@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:55432/carhms}
+    username: ${DB_USER:carhms}
+    password: ${DB_PASSWORD:carhms}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
