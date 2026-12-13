@@ -7,6 +7,8 @@ import java.time.LocalDate
 /**
  * Racine de l'agrégat Randonneur.
  * Contient le contact d'urgence, la décharge et la certification (objets-valeurs).
+ * certification et niveauOrganisateur peuvent être donnés pour reconstruire
+ * un randonneur lu dans la base (livrable 3).
  */
 class Randonneur(
     val id: String,
@@ -20,7 +22,9 @@ class Randonneur(
     val decharge: Decharge,
     niveau: Niveau,
     val codeInvitation: String,
-    adhesion: StatutAdhesion = StatutAdhesion.ACTIVE
+    adhesion: StatutAdhesion = StatutAdhesion.ACTIVE,
+    certification: Certification? = null,
+    niveauOrganisateur: Niveau? = null
 ) {
     var courriel = courriel; private set
     var telephone = telephone; private set
@@ -28,11 +32,11 @@ class Randonneur(
     var contactUrgence = contactUrgence; private set
     var niveau = niveau; private set
     var adhesion = adhesion; private set
-    var certification: Certification? = null; private set
-    var niveauOrganisateur: Niveau? = null; private set
+    var certification: Certification? = certification; private set
+    var niveauOrganisateur: Niveau? = niveauOrganisateur; private set
 
     // Organisateur = a une certification et un niveau d'organisateur (D7).
-    fun estOrganisateur(): Boolean = certification != null && niveauOrganisateur != null
+    fun estOrganisateur(): Boolean = this.certification != null && this.niveauOrganisateur != null
 
     fun adhesionActive(): Boolean = adhesion == StatutAdhesion.ACTIVE
 
@@ -48,8 +52,8 @@ class Randonneur(
     fun verifierPeutDiriger(difficulte: Niveau, date: LocalDate) {
         if (!adhesionActive())
             throw RegleMetierException("L'adhésion de l'organisateur doit être active.")
-        val cert = certification
-        val niveauOrg = niveauOrganisateur
+        val cert = this.certification
+        val niveauOrg = this.niveauOrganisateur
         if (cert == null || niveauOrg == null)
             throw RegleMetierException("Le randonneur n'a pas de certification de chef de randonnée.")
         if (!cert.estValideLe(date))
@@ -72,7 +76,7 @@ class Randonneur(
     fun changerAdhesion(nouvelle: StatutAdhesion) { adhesion = nouvelle }
 
     fun certifier(nouvelleCertification: Certification, nouveauNiveau: Niveau) {
-        certification = nouvelleCertification
-        niveauOrganisateur = nouveauNiveau
+        this.certification = nouvelleCertification
+        this.niveauOrganisateur = nouveauNiveau
     }
 }
