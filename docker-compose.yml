@@ -1,0 +1,40 @@
+# Lance toute l'application : docker compose up --build
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: carhms
+      POSTGRES_USER: carhms
+      POSTGRES_PASSWORD: carhms
+    volumes:
+      - donnees-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U carhms"]
+      interval: 5s
+      retries: 10
+
+  courriel:
+    image: axllent/mailpit
+    ports:
+      - "8025:8025"   # boîte de réception : http://localhost:8025
+
+  backend:
+    build: .
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/carhms
+      MAIL_HOST: courriel
+      MAIL_PORT: 1025
+      JAVA_TOOL_OPTIONS: -Duser.timezone=America/Toronto
+      # Pour la démo « météo indisponible » : METEO_URL: http://adresse-invalide
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      courriel:
+        condition: service_started
+
+  # frontend : ajouté par l'équipe frontend (Angular + nginx)
+
+volumes:
+  donnees-db:
