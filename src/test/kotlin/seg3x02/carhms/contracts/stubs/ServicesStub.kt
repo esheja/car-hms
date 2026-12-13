@@ -1,6 +1,6 @@
 package seg3x02.carhms.contracts.stubs
 
-import seg3x02.carhms.application.services.EmetteurEvenements
+import seg3x02.carhms.domain.commun.EmetteurEvenements
 import seg3x02.carhms.application.services.Horloge
 import seg3x02.carhms.application.services.ServiceCcn
 import seg3x02.carhms.application.services.ServiceCourriel
