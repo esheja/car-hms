@@ -6,6 +6,9 @@ import java.time.LocalDate
 class ConfigurationSaisons {
     private val periodes = mutableMapOf<Saison, PeriodeSaison>()
 
+    // Lecture seulement, pour sauvegarder la configuration (livrable 3).
+    val toutesLesPeriodes: List<PeriodeSaison> get() = periodes.values.toList()
+
     // Remplace la période de cette saison.
     fun modifierPeriode(periode: PeriodeSaison) {
         periodes[periode.saison] = periode
