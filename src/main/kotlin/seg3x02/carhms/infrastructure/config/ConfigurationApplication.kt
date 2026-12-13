@@ -40,6 +40,7 @@ import seg3x02.carhms.domain.sentier.facade.implementation.SentierFacadeImpl
 import seg3x02.carhms.domain.sentier.factories.SentierFactory
 import seg3x02.carhms.domain.sentier.repositories.ConfigurationSaisonsRepository
 import seg3x02.carhms.domain.sentier.repositories.SentierRepository
+import org.springframework.scheduling.annotation.EnableScheduling
 
 /**
  * Assemble les couches : Spring crée les façades et les cas d'utilisation
@@ -47,6 +48,7 @@ import seg3x02.carhms.domain.sentier.repositories.SentierRepository
  * Le domaine et l'application n'ont aucune annotation Spring.
  */
 @Configuration
+@EnableScheduling
 class ConfigurationApplication {
 
     // ---------- Façades du domaine ----------
