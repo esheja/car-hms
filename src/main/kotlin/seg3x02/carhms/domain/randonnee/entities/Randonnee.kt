@@ -8,6 +8,8 @@ import java.time.LocalDateTime
 /**
  * Racine de l'agrégat Randonnée.
  * Elle contrôle son statut : on ne peut le changer qu'avec les méthodes ci-dessous.
+ * rappelEnvoye, motifAnnulation et historique peuvent être donnés pour reconstruire
+ * une randonnée lue dans la base (livrable 3).
  */
 class Randonnee(
     val id: String,
@@ -20,17 +22,20 @@ class Randonnee(
     val dateLimite: LocalDateTime,
     val capacite: Int,
     val difficulte: Niveau,                       // copie de la difficulté du sentier (H25)
-    statutInitial: StatutRandonnee = StatutRandonnee.OUVERTE
+    statutInitial: StatutRandonnee = StatutRandonnee.OUVERTE,
+    rappelEnvoye: Boolean = false,
+    motifAnnulation: String? = null,
+    historique: List<ChangementStatut> = emptyList()
 ) {
     var statut: StatutRandonnee = statutInitial
         private set
-    var rappelEnvoye: Boolean = false
+    var rappelEnvoye: Boolean = rappelEnvoye
         private set
-    var motifAnnulation: String? = null
+    var motifAnnulation: String? = motifAnnulation
         private set
 
     // Historique des changements de statut (agrégation 1..*).
-    private val changements = mutableListOf<ChangementStatut>()
+    private val changements = historique.toMutableList()
     val historique: List<ChangementStatut> get() = changements.toList()
 
     // Heure de fin prévue, calculée avec la durée.
@@ -44,7 +49,7 @@ class Randonnee(
     // et seulement si la randonnée est ouverte ou complète (H32).
     fun accepteInscriptions(maintenant: LocalDateTime): Boolean =
         (statut == StatutRandonnee.OUVERTE || statut == StatutRandonnee.COMPLETE) &&
-            maintenant.isBefore(dateLimite)
+                maintenant.isBefore(dateLimite)
 
     // Appelée une fois à la création pour garder qui a créé la randonnée.
     fun enregistrerCreation(auteur: String, maintenant: LocalDateTime) {
@@ -95,7 +100,7 @@ class Randonnee(
     // et une seule fois (H21, H31).
     fun doitRecevoirRappel(maintenant: LocalDateTime): Boolean =
         statut == StatutRandonnee.FERMEE && !rappelEnvoye &&
-            debut.isAfter(maintenant) && !debut.isAfter(maintenant.plusHours(24))
+                debut.isAfter(maintenant) && !debut.isAfter(maintenant.plusHours(24))
 
     // Le rappel n'est envoyé qu'une seule fois (H21).
     fun marquerRappelEnvoye() {
