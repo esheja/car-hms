@@ -139,4 +139,9 @@ class ConfigurationApplication {
         notificationFacade: NotificationFacade, serviceCourriel: ServiceCourriel, horloge: Horloge
     ): SendHikeReminder = SendHikeReminderImpl(randonneeFacade, inscriptionFacade, membreFacade, sentierFacade,
         meteoFacade, serviceMeteo, notificationFacade, serviceCourriel, horloge)
+
+    @Bean
+    fun generateTrailUsageReport(
+        rapportFacade: RapportFacade, sentierFacade: SentierFacade, identiteFacade: IdentiteFacade
+    ): GenerateTrailUsageReport = GenerateTrailUsageReportImpl(rapportFacade, sentierFacade, identiteFacade)
 }
