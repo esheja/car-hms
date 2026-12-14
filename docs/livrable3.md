@@ -250,6 +250,8 @@ Les storyboards montrent la suite des vues de l'application pour chaque cas d'ut
 
 Voici le lien vers la vidéo de démonstration (environ 8 minutes).
 
+https://drive.google.com/file/d/1aollDRpngFQXKFdoFoLGjfGbtvUZFfDL/view?usp=sharing
+
 ## 8. Références
 
 - K. Kalala, *Système de gestion des événements de randonnée du Cairn (CAR-HMS) – Document des exigences
