@@ -38,7 +38,7 @@ de démonstration. Les 109 scénarios des contrats Cucumber réussissent toujour
 
 ## 3. Description de l'équipe et des rôles
 
-À COMPLÉTER : noms, pourcentages et heures.
+
 
 | Membre  | Tâches réalisées | % du travail |
 |---------|---|--------------|

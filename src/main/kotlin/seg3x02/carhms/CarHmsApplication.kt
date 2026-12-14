@@ -9,3 +9,4 @@ class CarHmsApplication
 fun main(args: Array<String>) {
     runApplication<CarHmsApplication>(*args)
 }
+
