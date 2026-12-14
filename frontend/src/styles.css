@@ -1,0 +1,249 @@
+/* Styles communs de l'application CAR-HMS */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  color: #2b2b2b;
+  background: #eef2ec;
+}
+
+/* ---------- Barre de navigation ---------- */
+header {
+  background: #2e5d3a;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 12px 20px;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 4px 2px;
+  border-bottom: 2px solid transparent;
+}
+
+nav a:hover {
+  border-bottom-color: #a8d5a2;
+}
+
+nav a.actif {
+  border-bottom-color: #fff;
+  font-weight: bold;
+}
+
+nav .titre {
+  font-weight: bold;
+  font-size: 20px;
+  letter-spacing: 1px;
+  border: none;
+}
+
+nav .titre:hover {
+  border: none;
+}
+
+nav .espace {
+  flex: 1;
+}
+
+nav .courriel {
+  color: #d6ecd3;
+  font-size: 14px;
+}
+
+nav button {
+  background: #fff;
+  color: #2e5d3a;
+}
+
+nav button:hover {
+  background: #e3f1e0;
+}
+
+/* ---------- Contenu ---------- */
+main {
+  max-width: 1050px;
+  margin: 24px auto;
+  padding: 0 20px;
+}
+
+h1 {
+  font-size: 26px;
+  color: #2e5d3a;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-size: 19px;
+  color: #2e5d3a;
+  margin-top: 30px;
+}
+
+a {
+  color: #2e6b9e;
+}
+
+.boite {
+  background: #fff;
+  border: 1px solid #d5ddd2;
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- Tableaux ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e4e9e2;
+}
+
+th {
+  background: #dcebd8;
+  color: #2e5d3a;
+}
+
+tr:hover td {
+  background: #f6faf5;
+}
+
+/* ---------- Formulaires ---------- */
+form label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+form input, form select, form textarea {
+  display: block;
+  margin-top: 5px;
+  padding: 8px;
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+  border: 1px solid #bfc9bc;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+form input:focus, form select:focus, form textarea:focus {
+  outline: none;
+  border-color: #2e5d3a;
+}
+
+form input[type="checkbox"] {
+  display: inline;
+  width: auto;
+  margin-right: 6px;
+}
+
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+}
+
+.filtres label {
+  margin: 0;
+}
+
+/* ---------- Boutons ---------- */
+button {
+  padding: 8px 16px;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  background: #3b7a4a;
+  color: #fff;
+  font-size: 14px;
+}
+
+button:hover {
+  background: #2e5d3a;
+}
+
+button.secondaire {
+  background: #e4e9e2;
+  color: #2b2b2b;
+}
+
+button.secondaire:hover {
+  background: #d3dbd0;
+}
+
+button.danger {
+  background: #c0392b;
+}
+
+button.danger:hover {
+  background: #a93226;
+}
+
+/* ---------- Messages et étiquettes ---------- */
+.erreur {
+  color: #8a1c1c;
+  background: #fdecea;
+  border-left: 4px solid #c0392b;
+  padding: 10px;
+  margin: 12px 0;
+  border-radius: 4px;
+}
+
+.succes {
+  color: #1b5e20;
+  background: #e6f4e7;
+  border-left: 4px solid #3b7a4a;
+  padding: 10px;
+  margin: 12px 0;
+  border-radius: 4px;
+}
+
+.etiquette {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 13px;
+  background: #e4e9e2;
+}
+
+.etiquette.ouverte, .etiquette.confirmee {
+  background: #d4edda;
+  color: #1b5e20;
+}
+
+.etiquette.complete, .etiquette.attente {
+  background: #fff3cd;
+  color: #7a5a00;
+}
+
+.etiquette.annulee {
+  background: #f8d7da;
+  color: #8a1c1c;
+}
+
+.sous-titre {
+  color: #666;
+  margin-top: -8px;
+  margin-bottom: 18px;
+}

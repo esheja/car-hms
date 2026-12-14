@@ -18,6 +18,7 @@ La première fois, la construction prend quelques minutes. Ensuite :
 
 | Service | Adresse |
 |---|---|
+| **Application (frontend Angular)** | **http://localhost:4200** |
 | Backend (API) | http://localhost:8080/api/randonnees |
 | Boîte de réception des courriels (Mailpit) | http://localhost:8025 |
 
@@ -93,6 +94,18 @@ docker run -d --name carhms-mail -p 1025:1025 -p 8025:8025 axllent/mailpit
 ./gradlew bootRun
 ```
 
+## Développement sans Docker (frontend)
+
+Il faut Node.js 22.22 ou plus récent. Le backend doit tourner sur le port 8080.
+
+```
+cd frontend
+npm install
+npx ng serve
+```
+
+L'application est sur http://localhost:4200. Le fichier `proxy.conf.json` envoie les appels `/api` au backend.
+
 ## Contrats
 
 ```
@@ -115,5 +128,6 @@ ils n'ont pas besoin de la base de données.
 - `infrastructure/web/` : contrôleurs REST (ils appellent seulement les cas d'utilisation).
 - `infrastructure/planificateur/` : tâches planifiées.
 - `infrastructure/config/` : assemblage des couches (injection des dépendances) et données de test.
+- `frontend/` : application Angular (une page par fichier dans `src/app/pages/`), servie par nginx dans Docker.
 - `src/test/resources/seg3x02/carhms/contracts/` : un fichier `.feature` (en français) par commande d'application.
 - `.github/workflows/contrats.yml` : workflow (déclenché à la main) qui exécute les contrats.

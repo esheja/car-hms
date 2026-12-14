@@ -1,0 +1,32 @@
+<header>
+  <nav>
+    <a routerLink="/" class="titre">CAR-HMS</a>
+    <a routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Randonnées</a>
+
+    @if (auth.randonneur()) {
+      <a routerLink="/mes-inscriptions" routerLinkActive="actif">Mes inscriptions</a>
+      <a routerLink="/profil" routerLinkActive="actif">Mon profil</a>
+    }
+    @if (auth.organisateur()) {
+      <a routerLink="/creer" routerLinkActive="actif">Créer une randonnée</a>
+      <a routerLink="/mes-randonnees" routerLinkActive="actif">Mes randonnées</a>
+    }
+    @if (auth.admin()) {
+      <a routerLink="/admin" routerLinkActive="actif">Administration</a>
+    }
+
+    <span class="espace"></span>
+
+    @if (auth.utilisateur(); as u) {
+      <span class="courriel">{{ u.courriel }}</span>
+      <button type="button" (click)="auth.deconnexion()">Déconnexion</button>
+    } @else {
+      <a routerLink="/connexion" routerLinkActive="actif">Connexion</a>
+      <a routerLink="/enregistrement" routerLinkActive="actif">S'enregistrer</a>
+    }
+  </nav>
+</header>
+
+<main>
+  <router-outlet />
+</main>

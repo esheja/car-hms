@@ -34,7 +34,12 @@ services:
       courriel:
         condition: service_started
 
-  # frontend : ajouté par l'équipe frontend (Angular + nginx)
+  frontend:
+    build: ./frontend
+    ports:
+      - "4200:80"     # application : http://localhost:4200
+    depends_on:
+      - backend
 
 volumes:
   donnees-db:
