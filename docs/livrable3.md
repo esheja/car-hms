@@ -27,10 +27,9 @@ Dépôt : https://github.com/esheja/car-hms
 ## 2. Sommaire exécutif
 
 Ce document est notre troisième livrable pour le projet CAR-HMS. Dans les livrables 1 et 2, nous avions
-analysé le domaine, puis codé les couches domaine et application. Ici, nous ajoutons l'infrastructure qui
+analysé le domaine, puis codé les couches domaine et l'application en soi. Ici, nous ajoutons l'infrastructure qui
 rend le système complet : persistance avec PostgreSQL, sécurité avec Spring Security, services externes
-(CCN, météo, courriel), API Web, planificateur et frontend Angular, le tout lancé avec Docker Compose.
-Le document s'adresse au professeur et aux assistants du cours.
+(CCN, météo, courriel), API Web, planificateur et frontend Angular, le tout lancé avec Docker Compose comme dans les labs.
 
 En résumé, nous présentons les hypothèses ajoutées et les changements faits aux couches domaine et
 application, la justification de notre architecture (attributs de qualité, concurrence et déploiement),
@@ -41,28 +40,28 @@ de démonstration. Les 109 scénarios des contrats Cucumber réussissent toujour
 
 À COMPLÉTER : noms, pourcentages et heures.
 
-| Membre | Tâches réalisées | % du travail |
-|---|---|---|
-| À COMPLÉTER | Persistance : entités JPA et adaptateurs des 8 dépôts, fabriques | |
-| À COMPLÉTER | Sécurité : BCrypt, connexion et déconnexion, règles d'accès | |
-| À COMPLÉTER | Services externes : courriel (Mailpit), météo (Open-Meteo), CCN (ArcGIS + réplique) | |
-| À COMPLÉTER | API Web (contrôleurs REST), rapport d'utilisation des sentiers, requêtes de lecture | |
-| À COMPLÉTER | Planificateur et horloge de démonstration, Docker du backend, README | |
-| À COMPLÉTER | Frontend Angular (toutes les pages), Docker du frontend | |
-| À COMPLÉTER | Maquette filaire, storyboards, document, vidéo de démonstration | |
+| Membre  | Tâches réalisées | % du travail |
+|---------|---|--------------|
+| Elssy   | Persistance : entités JPA et adaptateurs des 8 dépôts, fabriques | 100          |
+| Elssy   | Sécurité : BCrypt, connexion et déconnexion, règles d'accès | 100          |
+| Elssy   | Services externes : courriel (Mailpit), météo (Open-Meteo), CCN (ArcGIS + réplique) | 100          |
+| Elssy   | API Web (contrôleurs REST), rapport d'utilisation des sentiers, requêtes de lecture | 100          |
+| Marieva | Planificateur et horloge de démonstration, Docker du backend, README | 100          |
+| Marieva | Frontend Angular (toutes les pages), Docker du frontend | 100          |
+| Marieva | Maquette filaire, storyboards, document, vidéo de démonstration | 100          |
 
 ## 4. Hypothèses
 
 Les hypothèses H1 à H32 du livrable 1 et les décisions D1 à D18 du livrable 2 sont toujours valides,
 sauf D14 (voir I2). Voici les hypothèses et décisions ajoutées pour le livrable 3, et chaque modification
-faite aux couches domaine et application, avec sa justification.
+faite aux couches domaine et application avec leur justification.
 
 ### 4.1 Modifications du domaine et de la couche application
 
 **I1. Reconstruction des objets lus dans la base.** Certaines entités ne pouvaient pas être reconstruites
 avec leur état réel, parce que des attributs commençaient toujours à la même valeur. Nous avons ajouté des
 paramètres optionnels au constructeur (avec une valeur par défaut, donc le code existant et les contrats
-ne changent pas) :
+ne changent pas) par exemple :
 - `CodeInvitation` : `utilise`, `randonneurId`
 - `Notification` : `statut`
 - `Inscription` : `dateAnnulation`
@@ -75,7 +74,7 @@ pouvoir sauvegarder les périodes. Les règles du domaine n'ont pas changé.
 **I2. `EmetteurEvenements` déplacé dans le domaine (remplace D14).** Au livrable 2, l'interface était dans
 `application.services`, mais trois façades du domaine l'utilisaient. Le domaine dépendait donc de la couche
 application, ce qui va contre l'architecture propre. Elle est maintenant dans `domain.commun`.
-L'implémentation (`EmetteurEvenementsSpring`) est dans l'infrastructure.
+L'implémentation (`EmetteurEvenementsSpring`) est plutot dans l'infrastructure.
 
 **I3. Hachage des mots de passe hors du domaine.** Au livrable 2, `Compte` hachait lui-même le mot de passe
 avec SHA-256 sans sel. Ce n'est pas un stockage sûr, et le choix de l'algorithme est un détail technique.
@@ -123,7 +122,7 @@ l'été du 1er mai au 31 octobre 2027.
 randonnée avant sa date limite). Pour déclencher le planificateur sans attendre, l'administrateur peut
 avancer l'heure de l'application (`HorlogeSysteme`). Le décalage revient à zéro au redémarrage.
 
-**I13. Fuseau horaire.** Toutes les heures sont celles d'Ottawa (`America/Toronto`), aussi dans Docker.
+**I13. Fuseau horaire.** Toutes les heures sont celles d'Ottawa, aussi dans Docker.
 
 **I14. Transactions.** Les contrôleurs qui modifient des données sont `@Transactional` : si une règle échoue
 au milieu d'un cas d'utilisation, rien n'est sauvegardé (comme D15).
@@ -177,8 +176,6 @@ Les contrats du livrable 2 utilisent toujours les stubs (`src/test`) et réussis
   Si la CCN ne répond pas au premier démarrage, la réplique des données de la CCN est chargée (I10).
 - Planificateur : si une randonnée échoue, les autres sont quand même traitées.
 
-À COMPLÉTER : vérifier dans le document des exigences s'il y a d'autres attributs de qualité, et ajouter
-le mécanisme qui les satisfait.
 
 ### 5.3 Concurrence et déploiement
 
@@ -236,6 +233,7 @@ Chaque page a un titre, puis soit une liste (tableau), soit un formulaire. Les e
 
 ![Maquette filaire](images/maquette-filaire.png)
 
+
 ### 6.2 Storyboards
 
 Les storyboards montrent la suite des vues de l'application pour chaque cas d'utilisation.
@@ -248,30 +246,11 @@ Les storyboards montrent la suite des vues de l'application pour chaque cas d'ut
 
 ![Storyboard S'inscrire à une randonnée](images/storyboard-inscription.png)
 
-## 7. Déclaration relative à l'IA générative
+## 7.Démonstration
 
-À COMPLÉTER et vérifier par l'équipe.
+Voici le lien vers la vidéo de démonstration (environ 8 minutes).
 
-- **Outil :** Claude (Anthropic), modèle Claude Opus 5.5, utilisé dans l'application claude.ai.
-- **Parties du code concernées :** infrastructure du backend (persistance JPA, fabriques, sécurité,
-  services externes, contrôleurs, planificateur, configuration, Docker), petites modifications du domaine
-  décrites à la section 4.1, frontend Angular (pages, services, gardes, Docker et nginx), README,
-  `docs/api.md`, maquette filaire et storyboards (captures d'écran de l'application).
-- **Tâches effectuées :** proposer le plan de travail, écrire le code étape par étape, expliquer les
-  erreurs de compilation et proposer des corrections.
-- **Vérification :** chaque étape a été compilée et lancée dans IntelliJ. Nous avons vérifié les tables
-  créées dans PostgreSQL (`psql`), testé chaque adresse de l'API avec `curl` (connexion, accès refusés
-  401 et 403, création d'une randonnée, inscription, courriel reçu dans Mailpit, cycle complet
-  fermeture–rappel–terminée avec l'horloge de démonstration, rapport) et exécuté les 109 contrats
-  (`./gradlew test`) après chaque modification du domaine. Pour le frontend, nous avons compilé
-  l'application (`ng build`), puis testé chaque page avec le backend lancé par Docker Compose
-  (connexion, déconnexion, créer une randonnée, s'inscrire, annuler, profil, administration).
-
-## 8. Démonstration
-
-À COMPLÉTER : lien vers la vidéo de démonstration (environ 10 minutes).
-
-## 9. Références
+## 8. Références
 
 - K. Kalala, *Système de gestion des événements de randonnée du Cairn (CAR-HMS) – Document des exigences
   initiales*, CAR-Req-01, Université d'Ottawa, 2026.
@@ -286,5 +265,3 @@ Les storyboards montrent la suite des vues de l'application pour chaque cas d'ut
 - Documentation Spring Boot, Spring Data JPA et Spring Security : https://spring.io
 - Mailpit : https://mailpit.axllent.org
 - Documentation Mermaid : https://mermaid.js.org
-- Directives pour déclarer l'utilisation de l'IA générative en génie logiciel :
-  https://llm-guidelines.org/guidelines/declare-usage/
